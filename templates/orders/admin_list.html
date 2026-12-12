@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Заявки — АвтоЗаказ{% endblock %}
+{% block content %}
+<section class="container">
+  <div class="page-heading"><span class="eyebrow">Администратор</span><h1>Заявки на аренду</h1><p class="muted">Проверьте данные клиента и параметры заявки, затем измените её статус.</p></div>
+  <form method="get" class="admin-toolbar">
+    <div class="filter-field"><label for="{{ filter_form.status.id_for_label }}">{{ filter_form.status.label }}</label>{{ filter_form.status }}{% for error in filter_form.status.errors %}<p class="field-error">{{ error }}</p>{% endfor %}</div>
+    <button class="button button-small" type="submit">Показать</button><a class="reset-link" href="{% url 'orders:admin_list' %}">Сбросить</a>
+  </form>
+  <div class="result-count"><span>Заявок: {{ page.paginator.count }}</span><span>Время Europe/Samara</span></div>
+  <div class="booking-list">
+    {% for booking in page %}
+    <article class="booking-row">
+      <div class="booking-row-head"><h2>Заявка №{{ booking.pk }} · {{ booking.car.name }}</h2><span class="status-badge status-{{ booking.status }}">{{ booking.get_status_display }}</span></div>
+      <dl class="booking-details">
+        <div><dt>Клиент</dt><dd>{{ booking.customer.full_name }}</dd></div>
+        <div><dt>Начало аренды</dt><dd>{{ booking.rental_start|date:'d.m.Y H:i' }}</dd></div>
+        <div><dt>Телефон</dt><dd>{{ booking.customer.phone }}</dd></div>
+        <div><dt>Электронная почта</dt><dd>{{ booking.customer.email }}</dd></div>
+        <div><dt>Получение</dt><dd>{{ booking.get_delivery_method_display }}{% if booking.delivery_method == 'delivery' %}<br>{{ booking.delivery_address }}{% else %}<br>{{ pickup_address }}{% endif %}</dd></div>
+        <div><dt>Способ оплаты</dt><dd>{{ booking.get_payment_method_display }}</dd></div>
+        <div><dt>Стоимость доставки</dt><dd>{{ booking.delivery_fee|floatformat:0 }} ₽</dd></div>
+        <div><dt>Заявка создана</dt><dd>{{ booking.created_at|date:'d.m.Y H:i' }}</dd></div>
+      </dl>
+      <form method="post" action="{% url 'orders:update_status' booking.pk %}" class="status-form">
+        {% csrf_token %}<label for="status-{{ booking.pk }}">Статус</label>{{ booking.status_form.status }}<button class="button button-small" type="submit">Сохранить</button>
+      </form>
+    </article>
+    {% empty %}<div class="empty-state"><h2>Заявок пока нет</h2><p>Новые заявки появятся здесь после отправки клиентами.</p></div>{% endfor %}
+  </div>
+  {% if page.has_other_pages %}<nav class="pagination" aria-label="Страницы заявок">{% if page.has_previous %}<a href="?page={{ page.previous_page_number }}{% if selected_status %}&amp;status={{ selected_status|urlencode }}{% endif %}">Назад</a>{% endif %}<span>{{ page.number }} из {{ page.paginator.num_pages }}</span>{% if page.has_next %}<a href="?page={{ page.next_page_number }}{% if selected_status %}&amp;status={{ selected_status|urlencode }}{% endif %}">Далее</a>{% endif %}</nav>{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Регистрация — АвтоЗаказ{% endblock %}
+{% block content %}
+<section class="container registration-wrap">
+  <div class="page-heading compact-heading"><span class="eyebrow">АвтоЗаказ</span><h1>Создайте учётную запись</h1><p class="muted">Заполните все поля, чтобы выбирать автомобили и отправлять заявки.</p></div>
+  <div class="form-panel registration-panel">
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% include 'components/form_fields.html' %}
+      <button class="button button-full" type="submit">Создать пользователя</button>
+    </form>
+    <p class="form-switch">Уже зарегистрированы? <a href="{% url 'accounts:login' %}">Войти</a></p>
+  </div>
+</section>
+{% endblock %}

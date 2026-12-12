@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Заявка на аренду — АвтоЗаказ{% endblock %}
+{% block content %}
+<section class="container">
+  <div class="page-heading"><span class="eyebrow">Заявка на аренду</span><h1>Параметры вашей поездки</h1><p class="muted">Укажите начало аренды, способ получения и оплаты.</p></div>
+  <div class="booking-layout">
+    <aside class="booking-car">
+      <div class="car-visual"><span class="car-class">{{ car.get_vehicle_class_display }}</span>{% if car.photo_path %}<img src="{% static car.photo_path %}" alt="{{ car.name }}" width="640" height="420">{% else %}<div class="photo-placeholder">{{ car.name }}</div>{% endif %}</div>
+      <div class="car-content"><h2>{{ car.name }}</h2><div class="car-meta"><span>{{ car.get_body_type_display }}</span><span>{{ car.get_vehicle_class_display }}</span></div><a class="reset-link" href="{% url 'fleet:catalog' %}">Выбрать другой автомобиль</a>{% include 'fleet/photo_credit.html' %}</div>
+    </aside>
+    <div class="form-panel booking-panel">
+      <div class="pickup-note"><strong>Пункт выдачи</strong><br>{{ pickup_address }}<br>Доставка по адресу — {{ delivery_fee|floatformat:0 }} ₽.</div>
+      <form method="post" data-booking-form novalidate>
+        {% csrf_token %}
+        {% include 'components/form_fields.html' %}
+        <div class="delivery-summary"><span>Стоимость доставки</span><strong data-delivery-price="{{ delivery_fee|floatformat:0 }} ₽">{% if form.delivery_method.value == 'delivery' %}{{ delivery_fee|floatformat:0 }} ₽{% else %}0 ₽{% endif %}</strong></div>
+        <button class="button button-full" type="submit">Отправить заявку</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Автомобили — АвтоЗаказ{% endblock %}
+{% block content %}
+<section class="container">
+  <div class="page-heading"><span class="eyebrow">Автомобили</span><h1>Подберите автомобиль<br>для вашей поездки.</h1><p class="muted">Выберите класс, кузов и удобный способ получения.</p></div>
+  <form method="get" class="filters">
+    {% for field in filter_form %}<div class="filter-field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% for error in field.errors %}<p class="field-error" role="alert">{{ error }}</p>{% endfor %}</div>{% endfor %}
+    <div class="filter-actions"><button type="submit" class="button">Подобрать</button><a class="reset-link" href="{% url 'fleet:catalog' %}">Сбросить</a></div>
+  </form>
+  <div class="result-count"><span>Найдено: {{ cars|length }}</span><span>{% if selected_delivery_method == 'delivery' %}Доставка — {{ delivery_fee|floatformat:0 }} ₽{% elif selected_delivery_method == 'pickup' %}Самовывоз · Ленина, 112{% endif %}</span></div>
+  {% if cars %}
+  <div class="car-grid">
+    {% for car in cars %}
+    <article class="car-card">
+      <div class="car-visual"><span class="car-class">{{ car.get_vehicle_class_display }}</span>{% if car.photo_path %}<img src="{% static car.photo_path %}" alt="{{ car.name }}" width="640" height="420" loading="lazy">{% else %}<div class="photo-placeholder">{{ car.name }}</div>{% endif %}</div>
+      <div class="car-content"><h2>{{ car.name }}</h2><div class="car-meta"><span>{{ car.get_body_type_display }}</span><span>{{ car.get_vehicle_class_display }}</span></div>
+        <div class="card-bottom"><p>{% if selected_delivery_method == 'delivery' %}Доставка по адресу{% else %}Выберите параметры заявки{% endif %}</p><a class="button button-small" href="{% url 'orders:create' car.slug %}{% if selected_delivery_method %}?delivery_method={{ selected_delivery_method|urlencode }}{% endif %}">Выбрать</a></div>
+        {% include 'fleet/photo_credit.html' %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}<div class="empty-state"><h2>По выбранным условиям автомобилей нет</h2><p>Попробуйте изменить фильтры.</p><a class="button button-secondary" href="{% url 'fleet:catalog' %}">Показать все</a></div>{% endif %}
+</section>
+{% endblock %}

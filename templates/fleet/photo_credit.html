@@ -1,0 +1,3 @@
+{% if car.photo_source_url %}
+<small class="photo-credit">Фото: <a href="{{ car.photo_source_url }}" target="_blank" rel="noopener noreferrer">{{ car.photo_author|default:car.name }}</a>{% if car.photo_license %} · <a href="{{ car.photo_license_url }}" target="_blank" rel="noopener noreferrer">{{ car.photo_license }}</a>{% endif %}</small>
+{% endif %}

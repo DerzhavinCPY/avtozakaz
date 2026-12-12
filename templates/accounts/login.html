@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Вход — АвтоЗаказ{% endblock %}
+{% block content %}
+<section class="container auth-layout">
+  <div class="auth-intro">
+    <span class="eyebrow eyebrow-light">Аренда автомобилей</span>
+    <h1>Ваша поездка<br>начинается здесь.</h1>
+    <p>Выберите автомобиль и отправьте заявку на аренду. Самовывоз или доставка по вашему адресу.</p>
+    <div class="class-pills"><span>Эконом</span><span>Комфорт</span><span>Бизнес</span></div>
+    <div class="road-art" aria-hidden="true"><div class="road-line"></div><div class="road-car"></div></div>
+  </div>
+  <div class="form-panel">
+    <span class="eyebrow">Личный доступ</span>
+    <h2>Вход в АвтоЗаказ</h2>
+    <p class="muted">Введите логин и пароль вашей учётной записи.</p>
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% include 'components/form_fields.html' %}
+      <button class="button button-full" type="submit">Войти</button>
+    </form>
+    <p class="form-switch"><a href="{% url 'accounts:register' %}">Ещё не зарегистрированы? Регистрация</a></p>
+  </div>
+</section>
+{% endblock %}

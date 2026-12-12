@@ -1,0 +1,42 @@
+[
+  {
+    "slug": "lada-granta",
+    "name": "Lada Granta",
+    "vehicle_class": "economy",
+    "body_type": "sedan",
+    "photo_path": "fleet/lada-granta.png",
+    "supports_pickup": true,
+    "supports_delivery": true
+  },
+  {
+    "slug": "skoda-fabia",
+    "name": "Škoda Fabia",
+    "vehicle_class": "economy",
+    "body_type": "hatchback",
+    "photo_path": "fleet/skoda-fabia.png",
+    "supports_pickup": true,
+    "supports_delivery": true
+  },
+  {
+    "slug": "nissan-qashqai",
+    "name": "Nissan Qashqai",
+    "vehicle_class": "comfort",
+    "body_type": "crossover",
+    "photo_path": "fleet/nissan-qashqai.png",
+    "supports_pickup": true,
+    "supports_delivery": true
+  },
+  {
+    "slug": "toyota-alphard",
+    "name": "Toyota Alphard",
+    "vehicle_class": "business",
+    "body_type": "minivan",
+    "photo_path": "fleet/toyota-alphard-white.png",
+    "photo_author": "Retired electrician",
+    "photo_source_url": "https://commons.wikimedia.org/wiki/File:Moscow,_Toyota_Alphard_white_front_Sept_2025_01.jpg",
+    "photo_license": "CC0 1.0",
+    "photo_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "supports_pickup": true,
+    "supports_delivery": true
+  }
+]

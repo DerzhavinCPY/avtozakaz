@@ -1,0 +1,38 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}АвтоЗаказ{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <script src="{% static 'js/app.js' %}" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержимому</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="АвтоЗаказ — главная">
+        <span class="brand-symbol" aria-hidden="true">А</span><span>Авто<span class="brand-accent">Заказ</span></span>
+      </a>
+      <nav class="navigation" aria-label="Основная навигация">
+        {% if request.user.is_authenticated %}
+          <a href="/" class="nav-link">Автомобили</a>
+          {% url 'orders:admin_list' as admin_url %}
+          {% if request.user.is_staff and admin_url %}<a href="{{ admin_url }}" class="nav-link">Заявки</a>{% endif %}
+          <span class="user-name">{{ request.user.full_name }}</span>
+          <form action="{% url 'accounts:logout' %}" method="post" class="inline-form">{% csrf_token %}<button class="button button-quiet" type="submit">Выйти</button></form>
+        {% else %}
+          <a href="{% url 'accounts:login' %}" class="nav-link">Войти</a>
+          <a href="{% url 'accounts:register' %}" class="button button-small">Регистрация</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    {% if messages %}<div class="container notices">{% for message in messages %}<div class="notice notice-{{ message.tags|default:'info' }}" role="status">{{ message }}</div>{% endfor %}</div>{% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><span>АвтоЗаказ · Аренда автомобилей</span><span>{{ pickup_address }}</span></div></footer>
+</body>
+</html>
